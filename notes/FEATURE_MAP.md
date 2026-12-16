@@ -33,13 +33,13 @@
 
 | 기능 ID | 기능 | 코드(파일:함수) | 테스트(ID → 이름) | 검증 기준 번호 |
 |---|---|---|---|---|
-| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | `catalog/shop_views.py:product_detail` · `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/templatetags/member.py:member_price` · `catalog/pricing.py:member_price`(새) | | P1 |
-| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | `catalog/shop_views.py:product_detail` · `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/templatetags/member.py:member_price` · `catalog/pricing.py:member_price`(새) · `bakery/settings.py:MEMBER_DISCOUNT_RATES` | | P2 |
-| F-PRICING-003 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다(장바구니 · 주문 완료) | `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/shop_views.py:order_complete`(저장된 값 표시) · `templates/catalog/cart.html` · `templates/catalog/order_complete.html` | | P3 |
-| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | `templates/partials/header_extra.html` (공용) · `catalog/context_processors.py:member` (공용) | | P4 |
-| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다(장바구니 합계 = 주문 금액) | `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/shop_views.py:product_detail` | | C1 |
-| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | `catalog/shop_views.py:product_detail` · `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/templatetags/member.py:member_price` · `templates/partials/header_extra.html` (공용) · `catalog/context_processors.py:member` (공용) · `catalog/pricing.py`(새) | | G1 |
-| F-PRICING-007 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다 | `catalog/shop_views.py` · `catalog/templatetags/member.py` · `catalog/context_processors.py` (공용) · `templates/partials/header_extra.html` (공용) · `catalog/pricing.py`(새) · `bakery/settings.py:MEMBER_DISCOUNT_RATES` | | G2 |
+| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | `catalog/shop_views.py:product_detail` · `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/templatetags/member.py:member_price` · `catalog/pricing.py:member_price`(새) | T-PRICING-001-FUNC-001 → test_p1_basic_tier_shows_list_price | P1 |
+| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | `catalog/shop_views.py:product_detail` · `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/templatetags/member.py:member_price` · `catalog/pricing.py:member_price`(새) · `bakery/settings.py:MEMBER_DISCOUNT_RATES` | T-PRICING-002-FUNC-001 → test_p2_gold_price_floors_to_10won | P2 |
+| F-PRICING-003 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다(장바구니 · 주문 완료) | `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/shop_views.py:order_complete`(저장된 값 표시) · `templates/catalog/cart.html` · `templates/catalog/order_complete.html` | T-PRICING-003-FUNC-001 → test_p3_line_total_and_order_total | P3 |
+| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | `templates/partials/header_extra.html` (공용) · `catalog/context_processors.py:member` (공용) | T-PRICING-004-FUNC-001 → test_p4_banner_rate_matches_applied_rate | P4 |
+| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다(장바구니 합계 = 주문 금액) | `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/shop_views.py:product_detail` | T-PRICING-005-REG-001 → test_c1_cart_unit_equals_detail_price | C1 |
+| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | `catalog/shop_views.py:product_detail` · `catalog/shop_views.py:cart_view` · `catalog/shop_views.py:order_create` · `catalog/templatetags/member.py:member_price` · `templates/partials/header_extra.html` (공용) · `catalog/context_processors.py:member` (공용) · `catalog/pricing.py`(새) | T-PRICING-006-REG-001 → test_g1_all_screens_follow_setting | G1 |
+| F-PRICING-007 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다 | `catalog/shop_views.py` · `catalog/templatetags/member.py` · `catalog/context_processors.py` (공용) · `templates/partials/header_extra.html` (공용) · `catalog/pricing.py`(새) · `bakery/settings.py:MEMBER_DISCOUNT_RATES` | T-PRICING-007-REG-001 → test_g2_single_setting_read_no_hardcode | G2 |
 
 - 문제 1의 목록 화면(F-CATALOG-…)도 `member.py:member_price`(목록의 회원가 칸)를 쓴다. 이 파일을 고치면 문제 1의 목록 테스트(F-CATALOG-001~009)도 함께 돌린다.
 
@@ -49,17 +49,18 @@
 
 | 기능 ID | 기능 | 코드(파일:함수) | 테스트(ID → 이름) | 검증 기준 번호 |
 |---|---|---|---|---|
-| F-PICKUP-001 | 규칙을 모두 지킨 예약은 받고, 예약 1건과 매장 알림 1건을 저장한다 | `reservations/views.py:reservation_new`(저장 · 알림 77-84행) | | OK |
-| F-PICKUP-002 | 픽업 시각은 영업시간 안, 마감 30분 전까지만 받는다 | `reservations/views.py:reservation_new`(54-59행) | | RP2 |
-| F-PICKUP-003 | 픽업은 지금부터 2시간 뒤부터 받는다 | `reservations/views.py:reservation_new`(60-61행) | | RP3 |
-| F-PICKUP-004 | 픽업 날짜는 오늘부터 7일 이내만 받는다 | `reservations/views.py:reservation_new`(49-50행) | | RP4 |
-| F-PICKUP-005 | 한 번에 1~10개만 받는다 | `reservations/views.py:reservation_new`(47-48행) | | RP5 |
-| F-PICKUP-006 | 같은 시각에 몰린 예약이 하루 한도를 넘으면 남은 수량을 안내하고 거절한다 | `reservations/views.py:reservation_new`(62-70행) | | RP6 |
-| F-PICKUP-007 | 여러 규칙을 함께 어기면 우선순위가 가장 높은 안내 하나만 보인다 | `reservations/views.py:reservation_new`(47-70행 if-elif 사슬) | | PRIO |
-| F-PICKUP-008 | 휴무 요일에는 거절하고, 휴무가 아닌 요일에는 받는다 | `reservations/views.py:reservation_new`(51-52행) | | C1 |
-| F-PICKUP-009 | 하루 한도는 시각이 달라도 그날 합계로 센다 | `reservations/views.py:reservation_new`(63-70행) | | C2 |
+| F-PICKUP-001 | 규칙을 모두 지킨 예약은 받고, 예약 1건과 매장 알림 1건을 저장한다 | `reservations/views.py:reservation_new`(저장 · 알림 77-84행) | T-PICKUP-001-FUNC-001 → test_ok_accepted_saves_one_reservation_one_notification<br>T-PICKUP-001-FUNC-002 → test_ok_rejected_saves_nothing | OK |
+| F-PICKUP-002 | 픽업 시각은 영업시간 안, 마감 30분 전까지만 받는다 | `reservations/views.py:reservation_new`(54-59행) | T-PICKUP-002-FUNC-001 → test_rp2_business_hours_boundary | RP2 |
+| F-PICKUP-003 | 픽업은 지금부터 2시간 뒤부터 받는다 | `reservations/views.py:reservation_new`(60-61행) | T-PICKUP-003-FUNC-001 → test_rp3_two_hour_lead_boundary | RP3 |
+| F-PICKUP-004 | 픽업 날짜는 오늘부터 7일 이내만 받는다 | `reservations/views.py:reservation_new`(49-50행) | T-PICKUP-004-FUNC-001 → test_rp4_seven_days_boundary | RP4 |
+| F-PICKUP-005 | 한 번에 1~10개만 받는다 | `reservations/views.py:reservation_new`(47-48행) | T-PICKUP-005-FUNC-001 → test_rp5_quantity_boundary | RP5 |
+| F-PICKUP-006 | 같은 시각에 몰린 예약이 하루 한도를 넘으면 남은 수량을 안내하고 거절한다 | `reservations/views.py:reservation_new`(62-70행) | T-PICKUP-006-FUNC-001 → test_rp6_same_time_limit_boundary | RP6 |
+| F-PICKUP-007 | 여러 규칙을 함께 어기면 우선순위가 가장 높은 안내 하나만 보인다 | `reservations/views.py:reservation_new`(47-70행 if-elif 사슬) | T-PICKUP-007-FUNC-001 → test_prio_highest_priority_message_only | PRIO |
+| F-PICKUP-008 | 휴무 요일에는 거절하고, 휴무가 아닌 요일에는 받는다 | `reservations/views.py:reservation_new`(51-52행) | T-PICKUP-008-REG-001 → test_c1_main_store_closed_monday_rejected_sunday_accepted<br>T-PICKUP-008-REG-002 → test_c1_other_store_uses_its_own_closed_weekday | C1 |
+| F-PICKUP-009 | 하루 한도는 시각이 달라도 그날 합계로 센다 | `reservations/views.py:reservation_new`(63-70행) | T-PICKUP-009-REG-001 → test_c2_same_day_other_time_is_summed<br>T-PICKUP-009-REG-002 → test_c2_other_day_is_not_counted<br>T-PICKUP-009-REG-003 → test_c2_day_boundary_uses_seoul_date | C2 |
+| F-PICKUP-010 | 예약 현황 표에는 날짜별 합계가 보이고, 한도를 넘는 날에는 「한도 초과」가 보인다 | `reservations/status.py:daily_status` · `templates/reservations/_status.html` | T-PICKUP-010-FUNC-001 → test_st_status_table_daily_total_and_over_limit | ST |
 
-- 「예약 현황」 표(`reservations/status.py:daily_status`)의 날짜별 합계와 「한도 초과」 표시는 코드가 안 바뀌지만 한도 판단이 바뀌면 값이 달라지는 새 기능이다. 「지킬 기능」 표에는 없다. 3단계에서 번호를 붙일지 정한다.
+- 「예약 현황」 표(`F-PICKUP-010`)는 코드가 안 바뀌지만 한도 판단이 바뀌면 보이는 값이 달라지는 기능이다. 3단계 끝에 지킬 기능으로 추가했다(검증 기준 번호 ST).
 
 ## 공용 파일 (바뀌면 전부 돌린다)
 
